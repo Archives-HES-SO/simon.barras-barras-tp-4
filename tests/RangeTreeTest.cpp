@@ -5,7 +5,7 @@
 #include "../includes/Catch2/catch.hpp"
 #include "../src/RangeTree.h"
 #include "../src/base/SimpleRangeTree.h"
-#include "../../barras-s-tp-3/src/Point.h"
+#include "../../barras-tp-4/src/Point.h"
 
 #include <vector>
 #include <random>

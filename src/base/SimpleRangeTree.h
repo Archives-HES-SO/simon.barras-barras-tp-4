@@ -6,7 +6,7 @@
 #define CPPALGO_SIMPLERANGETREE_H
 
 #include <vector>
-#include "../../../barras-s-tp-3/src/Point.h"
+#include "../Point.h"
 
 /**
  * Very simple implementation of a Range Tree.

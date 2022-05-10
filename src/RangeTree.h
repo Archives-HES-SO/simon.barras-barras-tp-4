@@ -9,7 +9,7 @@
 #include <memory>
 #include <numeric>
 #include <algorithm>
-#include "../../barras-s-tp-3/src/Point.h"
+#include "Point.h"
 #include "base/BinaryTree.h"
 
 class RangeTree{

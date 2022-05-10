@@ -4,7 +4,8 @@
 
 #ifndef CPPALGO_DISTANCES_H
 #define CPPALGO_DISTANCES_H
-#include "../../barras-s-tp-3/src/Point.h"
+
+#include "Point.h"
 #include <vector>
 
 

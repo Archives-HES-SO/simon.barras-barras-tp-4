@@ -3,13 +3,15 @@
 //
 
 
-#include "../barras-s-tp-3/src/Point.h"
+#include "src/Point.h"
 #include "src/Distances.h"
 #include <vector>
 #include <iostream>
 #include <chrono>
 
 void benchmark(int repetitions, int pointCount, double region_size){
+
+    std::cout << "Start calculation with " << pointCount << " points and " << repetitions << " repetitions" << std::endl;
 
     double min = 0;
     double max = 10000;
@@ -36,9 +38,11 @@ int main(){
 
     benchmark(5, 1000, 0.3);
 
+    //TODO: Uncomment this
+    /*
     benchmark(5, 30000, 0.05);
 
     benchmark(5, 30000, 0.2);
 
-    benchmark(5, 30000, 0.6);
+    benchmark(5, 30000, 0.6);*/
 }

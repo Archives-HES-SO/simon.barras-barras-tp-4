@@ -46,10 +46,9 @@ test_clang:
 run:
   stage: test
   script:
-    - mkdir result
     - cd build_gcc
-    - benchmark > out.txt
+    - ./benchmark > out.txt
     - cat out.txt
   artifacts:
     paths:
-      - result/
+      - build_gcc/out.txt

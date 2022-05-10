@@ -5,6 +5,7 @@
 #include "base/SimpleDistance.h"
 #include "base/SimpleIntervalTree.h"
 #include "base/SimpleRangeTree.h"
+#include "Point.h"
 #include <cmath>
 
 void normalize(std::vector<double> &values){

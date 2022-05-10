@@ -96,13 +96,13 @@ faits durant le code review.
 > Chaque exigence pas respectée enlève 0.1 de la note du TP.
 
 - [ ] Les tests unitaires passent sans erreurs
-    - Avec les tests de Point du TP3
+    - [x] Avec les tests de Point du TP3
 - [ ] La spécialisation de template est utilisée
     - Suggestion: Interval ::operator== pour double (et float?)
 - [ ] L’exécutable benchmark (benchmark.cpp) existe et n’a pas été modifié
     - [ ] L'utiliser dans la CI
 - [x] Aucun fichier dans src/base n’est modifié
-- [ ] Le code-review de @julian.derighetti a été fait 
+- [ ] Le code-review de @julian.derighet a été fait
     - Voir feuille sur cyberlearn, personne A fait le review de personne B
 - [x] Votre repository ne doit pas contenir des fichiers binaires et temporaires (comme le répertoire cmake-build-debug
   ou .idea)
@@ -112,6 +112,4 @@ faits durant le code review.
 - [x] Vous travaillez sur un fork du repo original (lien sur cyberlearn) et devez créer un merge request avant la
   deadline.
     - Beat Wolf doit avoir accès à votre repository (ajouter comme membre ou mettre en public)
-    - @camille.felder doit aussi avoir accès
-
-
+    - @camille.felder doit aussi avoir accès à votre repository
