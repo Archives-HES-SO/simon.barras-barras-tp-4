@@ -5,7 +5,7 @@
 #ifndef CPPALGO_SIMPLEDISTANCE_H
 #define CPPALGO_SIMPLEDISTANCE_H
 
-#include "../Point.h"
+#include "../../../barras-s-tp-3/src/Point.h"
 #include "../Interval.h"
 
 /**

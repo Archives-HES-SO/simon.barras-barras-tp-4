@@ -3,7 +3,7 @@
 //
 
 
-#include "src/Point.h"
+#include "../barras-s-tp-3/src/Point.h"
 #include "src/Distances.h"
 #include <vector>
 #include <iostream>
