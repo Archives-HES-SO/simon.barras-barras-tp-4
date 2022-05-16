@@ -36,7 +36,7 @@
  */
 class Point {
 public:
-    Point() : x(0), y(0) { name = ""; }
+    Point() : x(0), y(0), name("") {}
 
     Point(const Point &point);
 

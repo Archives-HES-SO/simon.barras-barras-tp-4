@@ -43,7 +43,9 @@ public:
     Value getValue() const { return value_; }
 
     bool operator==(const Interval &other) const {
-        return value_ == other.value_; //FIXME: ask wick value we want to check
+        return std::abs(start_ - other.start_) <= std::numeric_limits<Bound>::epsilon() &&
+               std::abs(end_ - other.end_) <= std::numeric_limits<Bound>::epsilon() &&
+               std::abs(value_ - other.value_) <= std::numeric_limits<Value>::epsilon();
     }
 
     bool operator!=(const Interval &other) const {

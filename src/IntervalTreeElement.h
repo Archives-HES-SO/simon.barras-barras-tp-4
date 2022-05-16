@@ -42,7 +42,7 @@ public:
      * @param values
      * @param mid
      */
-    IntervalTreeElement(std::vector<Interval<T>> &values, T mid) : mid(mid) {
+    IntervalTreeElement(std::vector<Interval<T>> &values, const T mid) : mid(mid) {
 
         //fill attributes
         std::sort(values.begin(), values.end(), [](Interval<T> a, Interval<T> b) {

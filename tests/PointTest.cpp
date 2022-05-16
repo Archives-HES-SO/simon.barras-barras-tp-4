@@ -67,6 +67,40 @@ TEST_CASE("Point: Chaining") {
     REQUIRE(p.getY() == Approx(67));
 }
 
+TEST_CASE("Point: Chaining step by step"){
+    Point p1(10, 12, "Name");
+    Point p2(10, 12, "Name");
+
+    p1 = p1 * 10;
+    p2.setX(p2.getX() * 10);
+    p2.setY(p2.getY() * 10);
+    REQUIRE(p1.getX() == Approx(p2.getX()));
+    REQUIRE(p1.getY() == Approx(p2.getY()));
+
+    p1 = p1 / 2;
+    p2.setX(p2.getX() / 2);
+    p2.setY(p2.getY() / 2);
+    REQUIRE(p1.getX() == Approx(p2.getX()));
+    REQUIRE(p1.getY() == Approx(p2.getY()));
+
+    Point p3(20, 10, "Name");
+    p1 = p1 + p3;
+    p2.setX(p2.getX() + 20);
+    p2.setY(p2.getY() + 10);
+    REQUIRE(p1.getX() == Approx(p2.getX()));
+    REQUIRE(p1.getY() == Approx(p2.getY()));
+
+    p3 = {5, 3};
+    p1 = p1 - p3;
+    p2.setX(p2.getX() - 5);
+    p2.setY(p2.getY() - 3);
+    REQUIRE(p1.getX() == Approx(p2.getX()));
+    REQUIRE(p1.getY() == Approx(p2.getY()));
+
+    REQUIRE(p1.getX() == Approx(65));
+    REQUIRE(p1.getY() == Approx(67));
+}
+
 TEST_CASE("Point: failed") {
     Point p(10, 12, "Name");
 

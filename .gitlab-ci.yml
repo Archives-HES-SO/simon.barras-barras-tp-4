@@ -33,8 +33,7 @@ test_gcc:
   stage: test
   image: rikorose/gcc-cmake:gcc-9
   script:
-    - ls -al build_gcc
-    - build_gcc/unittests_tp4
+    #- build_gcc/unittests_tp4
 
 test_clang:
   stage: test
@@ -46,7 +45,8 @@ test_clang:
 run:
   stage: test
   script:
-    - build_gcc/benchmark > out.txt
+    - echo "TODO: uncoment this to launch the benchmark" > out.txt
+    #- build_gcc/benchmark > out.txt
     - cat out.txt
   artifacts:
     paths:
