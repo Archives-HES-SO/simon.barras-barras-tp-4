@@ -6,7 +6,7 @@
 #define CPPALGO_INTERVAL_H
 
 
-//TODO: Need to implement this part
+//TODO: Need to implement this part, DONE
 template<typename Bound = int, typename Value = double>
 class Interval {
 public:

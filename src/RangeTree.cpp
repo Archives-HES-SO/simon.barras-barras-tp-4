@@ -6,8 +6,9 @@
 
 RangeTree::RangeTree(std::vector<Point*> points){
     //Sort all points by X
-    //TODO: Need to implement this part
-
+    std::sort(points.begin(), points.end(), [](Point* a, Point* b){
+        return a->getX() < b->getX();
+    });
     //Build using all points (sorted in X)
     this->xTree = build2DRangeTree(points, 0, points.size());
 }
@@ -34,7 +35,8 @@ BinaryTree<BinaryTree<Point*, double>, Point*> RangeTree::build2DRangeTree(std::
     //build left and right children
     //WARNING: build2DRangeTree returns a temporary BinaryTree.
     //Use getRootCopy() to get a copy of the root node
-    //TODO: Need to implement this part
+    tx.getRoot()->left = build2DRangeTree(points, left, mid).getRootCopy();
+    tx.getRoot()->right = build2DRangeTree(points, mid + 1, right).getRootCopy();
 
 
     return tx;
