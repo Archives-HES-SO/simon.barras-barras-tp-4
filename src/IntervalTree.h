@@ -81,7 +81,6 @@ void IntervalTree<T>::intersecting(std::vector<Interval<T>> &solution,
     } else {
         intersecting(solution, node->right, x);
     }
-    //TODO: Need to implement this part, May OK
 }
 
 template<typename T>
@@ -124,7 +123,6 @@ IntervalTree<T>::fromIntervals(const std::vector<Interval<T>> &intervals,
     node->right = fromIntervals(rightPart, node);
     //Return the new node
     return node;
-    //TODO: Need to implement this part, May OK
 }
 
 

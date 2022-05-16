@@ -11,21 +11,21 @@
 void normalize(std::vector<double> &values){
     //Calculate mean
     double totalDistance = 0;
-    for(size_t i = 0; i < values.size(); i++){
-        totalDistance += values.at(i);
+    for(double value : values){
+        totalDistance += value;
     }
     double mean = totalDistance /= values.size();
 
     //Calculate SD
     double totalSD = 0;
-    for(size_t i = 0; i < values.size(); i++){
-        totalSD += std::pow(values.at(i) - mean, 2);
+    for(double value : values){
+        totalSD += std::pow(value - mean, 2);
     }
     double sd = std::sqrt(totalSD / values.size());
 
     //Normalize
-    for(size_t i = 0; i < values.size(); i++){
-        values.at(i) = (values.at(i) - mean) / sd;
+    for(double & value : values){
+        value = (value - mean) / sd;
     }
 }
 

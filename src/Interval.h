@@ -6,14 +6,13 @@
 #define CPPALGO_INTERVAL_H
 
 
-//TODO: Need to implement this part, May DONE
 template<typename Bound = int, typename Value = double>
 class Interval {
 public:
     Interval(Bound start, Bound end, Value val = 0) : start_(start), end_(end), value_(val) {}
 
     bool contains(const Value val) const {
-        return start_ <= value_ && value_ <= end_;
+        return start_ <= val && val <= end_;
     }
 
     Bound getStart() const { return start_; }
@@ -23,7 +22,7 @@ public:
     Value getValue() const { return value_; }
 
     bool operator==(const Interval &other) const {
-        return value_ == other.value_;
+        return value_ == other.value_; //FIXME: Check if this is correct
     }
 
     bool operator!=(const Interval &other) const {

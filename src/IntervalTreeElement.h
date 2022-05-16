@@ -36,7 +36,6 @@ public:
         for (auto value: values){
             rightSorted.push_back(value);
         }
-        //TODO: Need to implement this part, May OK
     }
 
     /**
@@ -58,7 +57,6 @@ public:
                 i++;
             }
         }
-        //TODO: Need to implement this part, May OK
     }
 
     std::vector<Interval<T>> leftSorted;
