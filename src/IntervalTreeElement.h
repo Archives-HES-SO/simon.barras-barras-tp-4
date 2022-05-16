@@ -57,6 +57,7 @@ public:
                 i++;
             }
         }
+        return result;
     }
 
     std::vector<Interval<T>> leftSorted;

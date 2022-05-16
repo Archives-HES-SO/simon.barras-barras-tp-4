@@ -66,21 +66,21 @@ void RangeTree::search(std::vector<Point *> &result,
                        double yFrom, double yTo) const {
 
     if (node == nullptr) { return; }//node is nullptr if we are at the bottom of the tree
-    auto m = node->value.getRootCopy();
-    if (m->value->getX() > xTo) {
-        search(result, node->left, xFrom, xTo, xMin, m->value->getX(), yFrom, yTo);
-    } else if (m->value->getX() < xFrom) {
-        search(result, node->right, xFrom, xTo, m->value->getX(), xMax, yFrom, yTo);
-    } else {
+    auto m = node->key;
+    if (m->getX() > xTo) {
+        search(result, node->left, xFrom, xTo, xMin, m->getX(), yFrom, yTo);
+    } else if (m->getX() < xFrom) {
+        search(result, node->right, xFrom, xTo, m->getX(), xMax, yFrom, yTo);
+    } else if (xMin >= xFrom && xMax <= xTo) {
         //Full in range
-        if (xMin >= xFrom && xMax <= xTo && false) { //FIXME: this is a hack to compile
-            //Whole tree match x range
-        } else {
-            if (yFrom <= m->value->getY() && yTo >= m->value->getY()) {
-                result.push_back(m->value);
-            }
-            search(result, node->left, xFrom, xTo, xMin, m->value->getX(), yFrom, yTo);
-            search(result, node->right, xFrom, xTo, m->value->getX(), xMax, yFrom, yTo);
+        //Whole tree match x range
+        auto nodeYTree = node->value.getRootCopy();
+        nodeYTree->inRange(result, yFrom, yTo);
+    } else {
+        if (yFrom <= m->getY() && yTo >= m->getY()) {
+            result.push_back(m);
         }
+        search(result, node->left, xFrom, xTo, xMin, m->getX(), yFrom, yTo);
+        search(result, node->right, xFrom, xTo, m->getX(), xMax, yFrom, yTo);
     }
 }
