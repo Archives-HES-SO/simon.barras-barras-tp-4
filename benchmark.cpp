@@ -38,11 +38,10 @@ int main(){
 
     benchmark(5, 1000, 0.3);
 
-    //TODO: Uncomment this
-    /*
+
     benchmark(5, 30000, 0.05);
 
     benchmark(5, 30000, 0.2);
 
-    benchmark(5, 30000, 0.6);*/
+    benchmark(5, 30000, 0.6);
 }

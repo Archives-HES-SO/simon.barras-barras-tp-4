@@ -1,6 +1,27 @@
+// Copyright 2022 Haute école d'ingénierie et d'architecture de Fribourg
 //
-// Created by beatw on 4/29/2022.
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
 //
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+/****************************************************************************
+ * @file IntervalTreeElement.h
+ * @author Beat Wolf
+ * @author Simon Barras <simon.barras@edu.hefr.ch>
+ *
+ * @brief Declaration and implementation of an element of an interval tree.
+ *
+ * @date 2022-05-16
+ * @version 0.1.0
+ ***************************************************************************/
 
 #ifndef CPPALGO_INTERVALTREEELEMENT_H
 #define CPPALGO_INTERVALTREEELEMENT_H
@@ -27,13 +48,13 @@ public:
         std::sort(values.begin(), values.end(), [](Interval<T> a, Interval<T> b) {
             return a.getStart() < b.getStart();
         });
-        for (auto value: values){
+        for (auto value: values) {
             leftSorted.push_back(value);
         }
         std::sort(values.begin(), values.end(), [](Interval<T> a, Interval<T> b) {
             return a.getEnd() > b.getEnd();
         });
-        for (auto value: values){
+        for (auto value: values) {
             rightSorted.push_back(value);
         }
     }
@@ -46,7 +67,7 @@ public:
     std::vector<Interval<T>> intersecting(T x) {
         std::vector<Interval<T>> result;
         size_t i = 0;
-        if (x < this-> mid){
+        if (x < this->mid) {
             while (i < this->leftSorted.size() && this->leftSorted[i].getStart() <= x) {
                 result.insert(result.end(), this->leftSorted[i]);
                 i++;

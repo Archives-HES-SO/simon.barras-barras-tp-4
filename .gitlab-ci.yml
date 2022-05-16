@@ -50,4 +50,4 @@ run:
     - cat out.txt
   artifacts:
     paths:
-      - build_gcc/out.txt
+      - ./out.txt

@@ -95,12 +95,12 @@ faits durant le code review.
 
 > Chaque exigence pas respectée enlève 0.1 de la note du TP.
 
-- [ ] Les tests unitaires passent sans erreurs
+- [x] Les tests unitaires passent sans erreurs
     - [x] Avec les tests de Point du TP3
-- [ ] La spécialisation de template est utilisée
+- [x] La spécialisation de template est utilisée
     - Suggestion: Interval ::operator== pour double (et float?)
-- [ ] L’exécutable benchmark (benchmark.cpp) existe et n’a pas été modifié
-    - [ ] L'utiliser dans la CI
+- [x] L’exécutable benchmark (benchmark.cpp) existe et n’a pas été modifié
+    - [x] L'utiliser dans la CI
 - [x] Aucun fichier dans src/base n’est modifié
 - [ ] Le code-review de @julian.derighet a été fait
     - Voir feuille sur cyberlearn, personne A fait le review de personne B
