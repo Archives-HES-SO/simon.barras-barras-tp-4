@@ -24,7 +24,19 @@ public:
     IntervalTreeElement(std::vector<Interval<T>> &values, T mid) : mid(mid) {
 
         //fill attributes
-        //TODO: Need to implement this part
+        std::sort(values.begin(), values.end(), [](Interval<T> a, Interval<T> b) {
+            return a.getStart() < b.getStart();
+        });
+        for (auto value: values){
+            leftSorted.push_back(value);
+        }
+        std::sort(values.begin(), values.end(), [](Interval<T> a, Interval<T> b) {
+            return a.getEnd() > b.getEnd();
+        });
+        for (auto value: values){
+            rightSorted.push_back(value);
+        }
+        //TODO: Need to implement this part, May OK
     }
 
     /**
@@ -33,8 +45,20 @@ public:
      * @return
      */
     std::vector<Interval<T>> intersecting(T x) {
-
-        //TODO: Need to implement this part
+        std::vector<Interval<T>> result;
+        size_t i = 0;
+        if (x < this-> mid){
+            while (i < this->leftSorted.size() && this->leftSorted[i].getStart() <= x) {
+                result.insert(result.end(), this->leftSorted[i]);
+                i++;
+            }
+        } else {
+            while (i < this->rightSorted.size() && this->rightSorted[i].getEnd() >= x) {
+                result.insert(result.end(), this->rightSorted[i]);
+                i++;
+            }
+        }
+        //TODO: Need to implement this part, May OK
     }
 
     std::vector<Interval<T>> leftSorted;

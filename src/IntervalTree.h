@@ -72,8 +72,16 @@ void IntervalTree<T>::intersecting(std::vector<Interval<T>> &solution,
     }
 
     //Add intervals from current node that intersect
+    for (auto n : node->value.intersecting(x)){
+        solution.push_back(n);
+    }
     //Handle left/right children
-    //TODO: Need to implement this part
+    if (x < node->value.mid) {
+        intersecting(solution, node->left, x);
+    } else {
+        intersecting(solution, node->right, x);
+    }
+    //TODO: Need to implement this part, May OK
 }
 
 template<typename T>
@@ -98,12 +106,25 @@ IntervalTree<T>::fromIntervals(const std::vector<Interval<T>> &intervals,
     std::vector<Interval<T>> leftPart;
     std::vector<Interval<T>> rightPart;
 
-
     //Split intervals to left, mid, right
+    for (const Interval<T> &interval: intervals) {
+        if (interval.getStart() > mid) {
+            rightPart.push_back(interval);
+        } else if (interval.getEnd() < mid) {
+            leftPart.push_back(interval);
+        } else {
+            midPart.push_back(interval);
+        }
+    }
     //Create new BinaryTreeNode
+    auto elt = IntervalTreeElement<T>(midPart, mid);
+    auto node = new BinaryTreeNode<IntervalTreeElement<T>, T>(mid, elt, parent);
     //Initialize/Build left and right child of that new node
+    node->left = fromIntervals(leftPart, node);
+    node->right = fromIntervals(rightPart, node);
     //Return the new node
-    //TODO: Need to implement this part
+    return node;
+    //TODO: Need to implement this part, May OK
 }
 
 
