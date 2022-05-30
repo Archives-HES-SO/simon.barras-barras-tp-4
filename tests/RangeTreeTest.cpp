@@ -24,6 +24,7 @@ TEMPLATE_TEST_CASE("RangeTreeTestFake: Init test", "tags", SimpleRangeTree, Rang
     points.push_back(new Point(1,2));
     points.push_back(new Point(3,4));
     TestType rangeTree(points);
+    delete_points(points);
 
     REQUIRE_FALSE(rangeTree.isEmpty());
 }

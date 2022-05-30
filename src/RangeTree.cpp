@@ -97,6 +97,7 @@ void RangeTree::search(std::vector<Point *> &result,
         //Whole tree match x range
         auto nodeYTree = node->value.getRootCopy();
         nodeYTree->inRange(result, yFrom, yTo);
+        delete nodeYTree;
     } else {
         if (yFrom <= m->getY() && yTo >= m->getY()) {
             result.push_back(m);

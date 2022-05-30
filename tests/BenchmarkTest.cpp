@@ -20,6 +20,10 @@ TEST_CASE("Distance: Compare optimized to reference") {
         double optimizedDistance = optimizedAverageDistanceToNeighbours(points, minCoordinates, maxCoordinates, 0.2);
 
         REQUIRE( referenceDistance == Approx(optimizedDistance));
+
+        for (Point *point : points) {
+            delete point;
+        }
     }
 
 }
