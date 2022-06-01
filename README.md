@@ -113,3 +113,12 @@ faits durant le code review.
   deadline.
     - Beat Wolf doit avoir accès à votre repository (ajouter comme membre ou mettre en public)
     - @camille.felder doit aussi avoir accès à votre repository
+
+## Observations
+
+| Changement                              | benchmark(5, 1000, 0.3) | benchmark(5, 30000, 0.05) | benchmark(5, 30000, 0.2) | benchmark(5, 30000, 0.6) |
+|-----------------------------------------|-------------------------|---------------------------|--------------------------|--------------------------|
+| Benchmark                               | 56ms / 283ms            | 24994ms / 124972ms        | 32140ms / 160704ms       | 50956ms / 254781ms       |
+| Release flag                            | 13ms / 65ms             | 9846ms / 49232ms          | 10878ms / 54391ms        | 15457ms / 77285ms        |
+| Parallel on Distance calculateDistances | 4ms / 20ms              | 2445ms / 12229ms          | 2969ms / 14846ms         | 4344ms / 21721ms         |
+| Parallel for Distance filter            | 3ms / 17ms              | 1689ms / 8448ms           | 1939ms / 9695ms          | 2866ms / 14334ms         |                                      

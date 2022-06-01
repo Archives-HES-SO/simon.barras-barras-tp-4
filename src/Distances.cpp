@@ -64,6 +64,7 @@ std::vector<double> calculateDistances(std::vector<Point *> points, double min, 
     std::vector<double> distances(points.size());
 
     int index = 0;
+#pragma omp parallel for
     for (const Point *point: points) {
         double width = (max - min) * region_size / 2;
 
@@ -96,6 +97,7 @@ std::vector<double> filter(std::vector<double> distances) {
 
     std::vector<double> distancesFiltered;
 
+#pragma omp parallel for
     for (double val: distances) {
         std::vector<Interval<double, double>> targets = tree.containing(val);
         if (targets.size() > 0) {

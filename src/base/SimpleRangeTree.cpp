@@ -4,13 +4,18 @@
 
 #include "SimpleRangeTree.h"
 
-SimpleRangeTree::SimpleRangeTree(const std::vector<Point *> &points) : points(points){};
+SimpleRangeTree::SimpleRangeTree(const std::vector<Point *> &points) : points(points) {};
 
-std::vector<Point*> SimpleRangeTree::search(const Point &start, const Point &end) const{
+std::vector<Point *> SimpleRangeTree::search(const Point &start, const Point &end) const {
     std::vector<Point *> result;
-
-    for(Point *point : points){
-        if(point->getX() >= start.getX() && point->getY() >= start.getY() && point->getX() <= end.getX() && point->getY() <= end.getY()){
+    double startX = start.getX();
+    double startY = start.getY();
+    double endX = end.getX();
+    double endY = end.getY();
+    for (Point *point: points) {
+        double x = point->getX();
+        double y = point->getY();
+        if (x >= startX && y >= startY && x <= endX && y <= endY) {
             result.push_back(point);
         }
     }
@@ -18,10 +23,10 @@ std::vector<Point*> SimpleRangeTree::search(const Point &start, const Point &end
     return result;
 }
 
-bool SimpleRangeTree::isEmpty() const{
+bool SimpleRangeTree::isEmpty() const {
     return points.empty();
 }
 
-size_t SimpleRangeTree::size() const{
+size_t SimpleRangeTree::size() const {
     return points.size();
 }
