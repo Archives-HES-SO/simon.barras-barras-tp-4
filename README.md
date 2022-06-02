@@ -1,4 +1,4 @@
-# Range & Interval Tree
+# TP4 - Range & Interval Tree
 
 > Deadline: lundi 16 mai 13:00
 
@@ -113,6 +113,59 @@ faits durant le code review.
   deadline.
     - Beat Wolf doit avoir accès à votre repository (ajouter comme membre ou mettre en public)
     - @camille.felder doit aussi avoir accès à votre repository
+
+# TP5 - Optimisations
+
+> Deadline: vendredi 3 juin 13:00
+
+## Objectifs
+
+- Utilisation de Valgrind
+- Utilisation de GPerfTools
+- Optimisation de code
+
+## Spécifications
+
+Le but de ce TP c’est de corriger d’éventuels problèmes de mémoire et d’optimiser l’application benchmark. Une copie de
+l’algorithme original est donnée dans le fichier src/base/SimpleDistance.h/.cpp. Cette copie est utilisée dans le test
+BenchmarkTest qui permet de vérifier que vos optimisations ne changent pas le comportement de l’algorithme.
+
+### Memory leaks
+
+Analysez votre code du TP4 pour voir si ils continent des memory leaks ou d’autres problèmes et corrigez les. Utilisez
+valgrind et vos tests unitaires pour faire ceci.
+
+Mettez dans le Readme de votre projet l’output final de votre test avec Valgrind qui montre qu’il n’y a pas de memory
+leaks ou d’autres problèmes. Pour cette étape vous pouvez modifier tout les fichiers dans le repository (aussi ceux
+fourni de base).
+
+### Optimisations
+
+Analysez les performances avec google-gprof (et votre propre connaissance du code) et optimisez votre code. Analysez les
+performances avant et après chacun de vos changements. Utilisez le programme de benchmark fourni (benchmark.cpp) pour
+faire ces mesures.
+
+__Ne modifiez jamais benchmark.cpp. Pour faire des expériences (profilage, réduire la taille du problème), créez une
+copie de ce fichier (benchmark2.cpp) et travaillez sur cette copie.__
+
+## Exigences
+
+Chaque exigence pas respectée enlève 0.1 de la note du TP.
+
+- [ ] Écrivez dans votre Readme.md du repository les résultats des benchmarks avant et après vos changements et l’output
+  de valgrind avant et après corrections de problèmes
+    - Si l’output est trop grand, mettez-le dans des fichiers annexes
+- [ ] Les fichiers PDFs qui montrent le profilage avant les optimisations et après
+- [x] Le nom de l’exécutable du benchmark doit être « benchmark » (comme dans le CMakeList original)
+    - Le code de benchmarch.cpp n’est pas modifié
+- [x] Aucun fichier dans src/base est modifié
+- [x] Votre repository ne doit pas contenir des fichiers binaires et temporaires (comme le répertoire cmake-build-debug
+  ou .idea)
+- [x] Après chaque commit, le code compile sur le CI de gitlab avec -Wall et -Werror comme options et les tests
+  unitaires sont exécutés
+- [x] Vous travaillez sur un fork du repo original (lien sur cyberlearn) et devez créer un merge request avant la
+  deadline.
+    - Beat Wolf doit avoir accès à votre repository (ajouter comme membre ou mettre en public)
 
 ## Observations
 
