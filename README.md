@@ -102,7 +102,7 @@ faits durant le code review.
 - [x] L’exécutable benchmark (benchmark.cpp) existe et n’a pas été modifié
     - [x] L'utiliser dans la CI
 - [x] Aucun fichier dans src/base n’est modifié
-- [ ] Le code-review de @julian.derighet a été fait
+- [x] Le code-review de @julian.derighet a été fait
     - Voir feuille sur cyberlearn, personne A fait le review de personne B
 - [x] Votre repository ne doit pas contenir des fichiers binaires et temporaires (comme le répertoire cmake-build-debug
   ou .idea)

@@ -13,9 +13,7 @@ std::vector<Point *> SimpleRangeTree::search(const Point &start, const Point &en
     double endX = end.getX();
     double endY = end.getY();
     for (Point *point: points) {
-        double x = point->getX();
-        double y = point->getY();
-        if (x >= startX && y >= startY && x <= endX && y <= endY) {
+        if (point->getX() >= startX && point->getY() >= startY && point->getX() <= endX && point->getY() <= endY) {
             result.push_back(point);
         }
     }

@@ -84,6 +84,7 @@ std::vector<double> calculateDistances(std::vector<Point *> points, double min, 
 
         double averageDistanceToNeigbours = totalDistance / neighbours.size();
 
+#pragma omp critical
         distances[index++] = averageDistanceToNeigbours;
     }
 
@@ -105,6 +106,7 @@ std::vector<double> filter(std::vector<double> distances) {
                 val *= v.getValue();
             }
 
+#pragma omp critical
             distancesFiltered.push_back(val);
         }
     }

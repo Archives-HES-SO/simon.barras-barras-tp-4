@@ -14,9 +14,9 @@ target_link_libraries(benchmark TP4_lib)
 add_executable(unittests_tp4 ${TEST_SOURCES_TP4})
 target_link_libraries(unittests_tp4 TP4_lib)
 
-add_executable(benchmarkTest benchmark_tests.cpp)
-target_link_libraries(benchmarkTest TP4_lib)
-target_link_libraries(benchmarkTest profiler)
+#add_executable(benchmarkTest benchmark_tests.cpp)
+#target_link_libraries(benchmarkTest TP4_lib)
+#target_link_libraries(benchmarkTest profiler)
 
 add_compile_options(-Wall -Werror)
 

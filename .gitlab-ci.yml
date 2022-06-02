@@ -1,6 +1,7 @@
 stages:
   - build
   - test
+  - run
 
 image: buildpack-deps:buster
 
@@ -43,10 +44,9 @@ test_clang:
     - build_clang/unittests_tp4
 
 run:
-  stage: test
+  stage: run
   script:
-    - echo 'TODO Uncoment this to launch the benchmark' > out.txt
-    #- build_gcc/benchmark > out.txt
+    - build_gcc/benchmark > out.txt
     - cat out.txt
   artifacts:
     paths:
