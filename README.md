@@ -152,10 +152,10 @@ copie de ce fichier (benchmark2.cpp) et travaillez sur cette copie.__
 
 Chaque exigence pas respectée enlève 0.1 de la note du TP.
 
-- [ ] Écrivez dans votre Readme.md du repository les résultats des benchmarks avant et après vos changements et l’output
+- [x] Écrivez dans votre Readme.md du repository les résultats des benchmarks avant et après vos changements et l’output
   de valgrind avant et après corrections de problèmes
     - Si l’output est trop grand, mettez-le dans des fichiers annexes
-- [ ] Les fichiers PDFs qui montrent le profilage avant les optimisations et après
+- [x] Les fichiers PDFs qui montrent le profilage avant les optimisations et après
 - [x] Le nom de l’exécutable du benchmark doit être « benchmark » (comme dans le CMakeList original)
     - Le code de benchmarch.cpp n’est pas modifié
 - [x] Aucun fichier dans src/base est modifié
@@ -169,9 +169,22 @@ Chaque exigence pas respectée enlève 0.1 de la note du TP.
 
 ## Observations
 
+Voici les observations que j'ai pu faire sur le TP5:
+
+### Memory leaks
+
+![Memory leaks](ressources/valgrind_result.png)
+
+Malgré un leak possible, je ne peux pas le gérer, car il ne fait pas partie des fichiers du TP.
+
+### Optimisation
+
 | Changement                              | benchmark(5, 1000, 0.3) | benchmark(5, 30000, 0.05) | benchmark(5, 30000, 0.2) | benchmark(5, 30000, 0.6) |
 |-----------------------------------------|-------------------------|---------------------------|--------------------------|--------------------------|
 | Benchmark                               | 56ms / 283ms            | 24994ms / 124972ms        | 32140ms / 160704ms       | 50956ms / 254781ms       |
 | Release flag                            | 13ms / 65ms             | 9846ms / 49232ms          | 10878ms / 54391ms        | 15457ms / 77285ms        |
 | Parallel on Distance calculateDistances | 4ms / 20ms              | 2445ms / 12229ms          | 2969ms / 14846ms         | 4344ms / 21721ms         |
-| Parallel for Distance filter            | 3ms / 17ms              | 1689ms / 8448ms           | 1939ms / 9695ms          | 2866ms / 14334ms         |                                      
+| Parallel for Distance filter            | 3ms / 17ms              | 1689ms / 8448ms           | 1939ms / 9695ms          | 2866ms / 14334ms         |
+| __Facteur d'amélioration__              | __18,7 / 16,6__         | __14,8 / 14,8__           | __11,2 / 16,6__          | __17,8 / 17,8__          |
+
+[Le fichier PDF](ressources/profiling.pdf) se trouve dans le dossier _ressources_ 
